@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: 'ShowTime - Book Your Concert Tickets',
+  title: 'ShowTime',
   description: 'Experience the best concerts with ShowTime',
 };
 

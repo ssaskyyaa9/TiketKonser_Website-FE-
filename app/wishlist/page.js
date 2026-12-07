@@ -5,15 +5,7 @@ import Image from 'next/image';
 import { useAuth } from '../../context/AuthContext';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { 
-  FaTicketAlt, 
-  FaBookmark, 
-  FaRegBookmark,
-  FaMapMarkerAlt, 
-  FaSpinner,
-  FaArrowRight,
-  FaMusic
-} from 'react-icons/fa';
+import { FaTicketAlt, FaBookmark, FaRegBookmark, FaMapMarkerAlt, FaSpinner, FaArrowRight, FaMusic } from 'react-icons/fa';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import toast from 'react-hot-toast';
@@ -129,13 +121,26 @@ export default function WishlistPage() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-[#07050c] text-white selection:bg-[#FA2F84]/30">
+    <div className="min-h-screen bg-[#07050c] text-white selection:bg-[#FA2F84]/30 overflow-x-hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <style jsx global>{`
+        html, body {
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar,
+        *::-webkit-scrollbar {
+          display: none;
+          width: 0px;
+          height: 0px;
+          background: transparent;
+        }
+      `}</style>
+      
       <Navbar />
 
       <main className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 pt-28 pb-16">
-        {/* Header Section */}
         <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-8">
-          {/* Sisi Kiri: Icon & Judul */}
           <div className="flex items-center gap-4 sm:gap-5">
             <div
               className="relative flex h-14 w-14 sm:h-16 sm:w-16 flex-shrink-0 items-center justify-center rounded-2xl p-[1.5px]"
@@ -168,7 +173,6 @@ export default function WishlistPage() {
             </div>
           </div>
 
-          {/* Sisi Kanan: Angka & Garis (Angka persis di tengah-tengah garisnya) */}
           <div className="flex flex-col items-center">
             <span
               className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-none bg-clip-text text-transparent"
@@ -187,7 +191,6 @@ export default function WishlistPage() {
           </div>
         </div>
 
-        {/* Grid Daftar Tiket */}
         <section className="mt-8">
           {wishlist.length > 0 ? (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
